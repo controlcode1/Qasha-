@@ -6,6 +6,10 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 
+// Force dynamic rendering to prevent build-time errors
+export const dynamic = 'force-dynamic';
+
+
 export default function AdminPage() {
     const { lang } = useLanguage();
     const [uploading, setUploading] = useState(false);
