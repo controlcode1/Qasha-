@@ -9,6 +9,8 @@ import Image from "next/image";
 // Force dynamic rendering to prevent build-time errors
 export const dynamic = 'force-dynamic';
 
+import DemoDataSeeder from "@/components/DemoDataSeeder";
+
 
 export default function AdminPage() {
     const { lang } = useLanguage();
@@ -92,6 +94,15 @@ export default function AdminPage() {
                     <p className="text-gray-600">
                         {lang === "en" ? "Upload and manage products" : "رفع وإدارة المنتجات"}
                     </p>
+                </motion.div>
+
+                {/* Demo Data Seeder */}
+                <motion.div
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2 }}
+                >
+                    <DemoDataSeeder />
                 </motion.div>
 
                 <motion.form

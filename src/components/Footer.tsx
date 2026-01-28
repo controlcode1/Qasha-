@@ -13,12 +13,12 @@ export default function Footer() {
                     {/* About Section */}
                     <div>
                         <h3 className="text-xl font-bold mb-4 text-gold">
-                            {lang === "en" ? "About Gharim Store" : "عن غريم ستور"}
+                            {lang === "en" ? "About Qasha Coffee" : "عن قهوة قشه"}
                         </h3>
                         <p className="text-gray-300 leading-relaxed">
                             {lang === "en"
-                                ? "A calm shopping experience inspired by Iraqi culture and Islamic values. We offer quality products with exceptional service."
-                                : "تجربة تسوق هادئة مستوحاة من الثقافة العراقية والقيم الإسلامية. نقدم منتجات عالية الجودة مع خدمة استثنائية."}
+                                ? "Experience the authentic taste of tradition. We serve premium coffee beans sourced from the best regions and provide top-notch brewing equipment."
+                                : "جرب المذاق الأصيل للتقاليد. نقدم حبوب قهوة فاخرة من أفضل المناطق ومعدات تحضير عالية الجودة."}
                         </p>
                     </div>
 
@@ -59,11 +59,11 @@ export default function Footer() {
                         <div className="space-y-3 text-gray-300">
                             <p className="flex items-center gap-2">
                                 <span>📞</span>
-                                <span dir="ltr">+964 XXX XXX XXXX</span>
+                                <span dir="ltr">+964 780 000 0000</span>
                             </p>
                             <p className="flex items-center gap-2">
                                 <span>📧</span>
-                                <span>info@gharimstore.com</span>
+                                <span>hello@qashacoffee.com</span>
                             </p>
                             <p className="flex items-center gap-2">
                                 <span>📍</span>
@@ -77,13 +77,13 @@ export default function Footer() {
                 <div className="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
                     <p>
                         {lang === "en"
-                            ? "© 2026 Gharim Store. All rights reserved."
-                            : "© 2026 غريم ستور. جميع الحقوق محفوظة."}
+                            ? "© 2026 Qasha Coffee. All rights reserved."
+                            : "© 2026 قهوة قشه. جميع الحقوق محفوظة."}
                     </p>
                     <p className="mt-2 text-sm">
                         {lang === "en"
-                            ? "Made with ❤️ for the Iraqi community"
-                            : "صُنع بـ ❤️ للمجتمع العراقي"}
+                            ? "Brewed with ❤️ in Baghdad"
+                            : "حُضرت بـ ❤️ في بغداد"}
                     </p>
                 </div>
             </div>
