@@ -12,13 +12,23 @@ export const dynamic = 'force-dynamic';
 import DemoDataSeeder from "@/components/DemoDataSeeder";
 
 
+
+interface ProductData {
+    name_en: string;
+    name_ar: string;
+    description_en: string;
+    description_ar: string;
+    price: number;
+    section: string;
+}
+
 export default function AdminPage() {
     const { lang } = useLanguage();
     const [uploading, setUploading] = useState(false);
     const [message, setMessage] = useState("");
     const [imagePreview, setImagePreview] = useState<string | null>(null);
 
-    async function uploadProduct(data: any, file: File) {
+    async function uploadProduct(data: ProductData, file: File) {
         const { data: upload, error: uploadError } = await supabase.storage
             .from("products")
             .upload(`images/${Date.now()}-${file.name}`, file);
@@ -73,15 +83,16 @@ export default function AdminPage() {
             setMessage(lang === "en" ? "✅ Product uploaded successfully!" : "✅ تم رفع المنتج بنجاح!");
             (e.target as HTMLFormElement).reset();
             setImagePreview(null);
-        } catch (error: any) {
-            setMessage(`❌ ${lang === "en" ? "Error" : "خطأ"}: ${error.message}`);
+        } catch (error: unknown) {
+            const errorMessage = error instanceof Error ? error.message : "An unexpected error occurred";
+            setMessage(`❌ ${lang === "en" ? "Error" : "خطأ"}: ${errorMessage}`);
         } finally {
             setUploading(false);
         }
     }
 
     return (
-        <div className="min-h-screen bg-gradient-to-b from-beige to-white py-12">
+        <div className="min-h-screen bg-linear-to-b from-beige to-white py-12">
             <div className="max-w-4xl mx-auto px-4">
                 <motion.div
                     initial={{ opacity: 0, y: -20 }}

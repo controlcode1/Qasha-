@@ -105,8 +105,9 @@ export default function DemoDataSeeder() {
       const { error } = await supabase.from('products').insert(DEMO_PRODUCTS);
       if (error) throw error;
       setMessage("✅ تم إضافة المنتجات التجريبية بنجاح! | Data seeded successfully!");
-    } catch (err: any) {
-      setMessage(`❌ Error: ${err.message}`);
+    } catch (err: unknown) {
+      const errorMessage = err instanceof Error ? err.message : "Unknown error";
+      setMessage(`❌ Error: ${errorMessage}`);
     } finally {
       setLoading(false);
     }

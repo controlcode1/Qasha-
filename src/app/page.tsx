@@ -20,7 +20,7 @@ export default function Home() {
   return (
     <main className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-beige via-cream to-white py-20 md:py-32 overflow-hidden">
+      <section className="relative bg-linear-to-br from-beige via-cream to-white py-20 md:py-32 overflow-hidden">
         {/* Decorative Elements */}
         <div className="absolute top-0 left-0 w-64 h-64 bg-gold opacity-10 rounded-full blur-3xl"></div>
         <div className="absolute bottom-0 right-0 w-96 h-96 bg-olive opacity-10 rounded-full blur-3xl"></div>
@@ -46,7 +46,7 @@ export default function Home() {
               <h1 className="text-5xl md:text-7xl font-bold text-brown mb-4">
                 {lang === "en" ? "Qasha Coffee" : "قشه"}
               </h1>
-              <div className="h-1 w-32 bg-gradient-to-r from-gold to-olive mx-auto rounded-full"></div>
+              <div className="h-1 w-32 bg-linear-to-r from-gold to-olive mx-auto rounded-full"></div>
             </motion.div>
 
             {/* Subtitle */}
@@ -135,7 +135,7 @@ export default function Home() {
                     <h3 className="text-xl font-bold text-brown">
                       {lang === "en" ? category.name_en : category.name_ar}
                     </h3>
-                    <div className={`h-1 w-16 bg-gradient-to-r ${category.color} mx-auto mt-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity`}></div>
+                    <div className={`h-1 w-16 bg-linear-to-r ${category.color} mx-auto mt-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity`}></div>
                   </div>
                 </Link>
               </motion.div>
@@ -145,7 +145,7 @@ export default function Home() {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 bg-gradient-to-b from-beige to-white">
+      <section className="py-20 bg-linear-to-b from-beige to-white">
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <motion.div
