@@ -18,8 +18,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'Gharim Store - غريم ستور',
-  description: 'A calm shopping experience inspired by Iraqi culture and Islamic values',
+  title: 'قشه - Qasha Coffee',
+  description: 'مقهى تقليدي يقدم أفضل حبوب القهوة ومعدات التحضير | Traditional café offering premium coffee beans and brewing equipment',
 };
 
 export default function RootLayout({

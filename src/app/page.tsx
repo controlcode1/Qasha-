@@ -10,11 +10,11 @@ export default function Home() {
   const { lang } = useLanguage();
 
   const categories = [
-    { id: "coffee", icon: "☕", name_en: "Coffee", name_ar: "قهوة", color: "from-amber-500 to-orange-600" },
-    { id: "sweets", icon: "🍰", name_en: "Sweets", name_ar: "حلويات", color: "from-pink-500 to-rose-600" },
-    { id: "gifts", icon: "🎁", name_en: "Gifts", name_ar: "هدايا", color: "from-purple-500 to-indigo-600" },
-    { id: "traditional", icon: "🏺", name_en: "Traditional", name_ar: "تقليدية", color: "from-emerald-500 to-teal-600" },
-    { id: "books", icon: "📚", name_en: "Books", name_ar: "كتب", color: "from-blue-500 to-cyan-600" },
+    { id: "beans", icon: "☕", name_en: "Coffee Beans", name_ar: "حبوب القهوة", color: "from-amber-700 to-orange-800" },
+    { id: "roasted", icon: "🔥", name_en: "Roasted Coffee", name_ar: "القهوة المحمصة", color: "from-red-700 to-orange-700" },
+    { id: "equipment", icon: "⚙️", name_en: "Equipment", name_ar: "المعدات", color: "from-gray-700 to-slate-800" },
+    { id: "pastries", icon: "🍰", name_en: "Pastries", name_ar: "معجنات", color: "from-pink-500 to-rose-600" },
+    { id: "gifts", icon: "🎁", name_en: "Gift Sets", name_ar: "مجموعات هدايا", color: "from-purple-600 to-indigo-700" },
   ];
 
   return (
@@ -44,7 +44,7 @@ export default function Home() {
               transition={{ delay: 0.3, duration: 0.8 }}
             >
               <h1 className="text-5xl md:text-7xl font-bold text-brown mb-4">
-                {lang === "en" ? "Gharim Store" : "غريم ستور"}
+                {lang === "en" ? "Qasha Coffee" : "قشه"}
               </h1>
               <div className="h-1 w-32 bg-gradient-to-r from-gold to-olive mx-auto rounded-full"></div>
             </motion.div>
@@ -57,8 +57,8 @@ export default function Home() {
               className="text-xl md:text-2xl text-gray-700 max-w-3xl leading-relaxed"
             >
               {lang === "en"
-                ? "A calm shopping experience inspired by Iraqi culture and Islamic values"
-                : "تجربة تسوق هادئة مستوحاة من الثقافة العراقية والقيم الإسلامية"}
+                ? "Premium coffee beans and brewing equipment for the perfect cup every time"
+                : "حبوب قهوة فاخرة ومعدات تحضير للكوب المثالي في كل مرة"}
             </motion.p>
 
 
@@ -174,12 +174,12 @@ export default function Home() {
             >
               <div className="text-5xl mb-4">✨</div>
               <h3 className="text-2xl font-bold text-brown mb-2">
-                {lang === "en" ? "Quality Products" : "منتجات عالية الجودة"}
+                {lang === "en" ? "Freshly Roasted" : "محمصة طازجة"}
               </h3>
               <p className="text-gray-600">
                 {lang === "en"
-                  ? "Carefully selected premium products"
-                  : "منتجات ممتازة مختارة بعناية"}
+                  ? "Coffee beans roasted to perfection daily"
+                  : "حبوب قهوة محمصة بإتقان يومياً"}
               </p>
             </motion.div>
 

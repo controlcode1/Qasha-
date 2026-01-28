@@ -212,11 +212,11 @@ export default function AdminPage() {
                                 <option value="">
                                     {lang === "en" ? "Select Section" : "اختر القسم"}
                                 </option>
-                                <option value="coffee">{lang === "en" ? "Coffee" : "قهوة"}</option>
-                                <option value="sweets">{lang === "en" ? "Sweets" : "حلويات"}</option>
-                                <option value="gifts">{lang === "en" ? "Gifts" : "هدايا"}</option>
-                                <option value="traditional">{lang === "en" ? "Traditional Items" : "منتجات تقليدية"}</option>
-                                <option value="books">{lang === "en" ? "Islamic Books" : "كتب إسلامية"}</option>
+                                <option value="beans">{lang === "en" ? "Coffee Beans" : "حبوب القهوة"}</option>
+                                <option value="roasted">{lang === "en" ? "Roasted Coffee" : "القهوة المحمصة"}</option>
+                                <option value="equipment">{lang === "en" ? "Equipment" : "المعدات"}</option>
+                                <option value="pastries">{lang === "en" ? "Pastries" : "معجنات"}</option>
+                                <option value="gifts">{lang === "en" ? "Gift Sets" : "مجموعات هدايا"}</option>
                             </select>
                         </div>
                     </div>

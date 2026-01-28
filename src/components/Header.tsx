@@ -22,7 +22,7 @@ export default function Header() {
                             <Logo />
                         </div>
                         <span className="text-xl font-bold text-brown hidden md:block">
-                            {lang === "en" ? "Gharim Store" : "غريم ستور"}
+                            {lang === "en" ? "Qasha Coffee" : "قشه"}
                         </span>
                     </Link>
 
