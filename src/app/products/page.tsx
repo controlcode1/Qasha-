@@ -2,7 +2,7 @@
 
 import { supabase } from "@/lib/supabase";
 import { useLanguage } from "@/context/LanguageContext";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import ProductCard from "@/components/ProductCard";
 import { motion } from "framer-motion";
 
@@ -30,11 +30,7 @@ export default function ProductsPage() {
         { id: "books", name_en: "Books", name_ar: "كتب" },
     ];
 
-    useEffect(() => {
-        fetchProducts();
-    }, [selectedCategory]);
-
-    async function fetchProducts() {
+    const fetchProducts = useCallback(async () => {
         setLoading(true);
         try {
             let query = supabase.from("products").select("*");
@@ -52,21 +48,25 @@ export default function ProductsPage() {
         } finally {
             setLoading(false);
         }
-    }
+    }, [selectedCategory]);
+
+    useEffect(() => {
+        fetchProducts();
+    }, [fetchProducts]);
 
     return (
         <div className="min-h-screen bg-gradient-to-b from-beige to-white">
-            <div className="max-w-7xl mx-auto px-4 py-12">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
                 {/* Page Header */}
                 <motion.div
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-center mb-12"
+                    className="text-center mb-8 sm:mb-12"
                 >
-                    <h1 className="text-4xl md:text-5xl font-bold text-brown mb-4">
+                    <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-brown mb-3 sm:mb-4">
                         {lang === "en" ? "Our Products" : "منتجاتنا"}
                     </h1>
-                    <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+                    <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto px-4">
                         {lang === "en"
                             ? "Discover our collection of quality products inspired by Iraqi culture"
                             : "اكتشف مجموعتنا من المنتجات عالية الجودة المستوحاة من الثقافة العراقية"}
@@ -74,12 +74,12 @@ export default function ProductsPage() {
                 </motion.div>
 
                 {/* Category Filter */}
-                <div className="flex flex-wrap justify-center gap-3 mb-12">
+                <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8 sm:mb-12 px-2">
                     {categories.map((category) => (
                         <button
                             key={category.id}
                             onClick={() => setSelectedCategory(category.id)}
-                            className={`px-6 py-3 rounded-lg font-semibold transition-all ${selectedCategory === category.id
+                            className={`px-4 sm:px-6 py-2 sm:py-3 text-sm sm:text-base rounded-lg font-semibold transition-all ${selectedCategory === category.id
                                     ? "bg-brown text-white shadow-lg scale-105"
                                     : "bg-white text-brown border-2 border-brown hover:bg-beige"
                                 }`}
@@ -101,7 +101,7 @@ export default function ProductsPage() {
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+                        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8"
                     >
                         {products.map((product, index) => (
                             <motion.div

@@ -173,13 +173,40 @@ body {
 }
 
 /* Responsive Typography */
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   h1 {
-    font-size: 2rem;
+    font-size: 1.75rem;
+    line-height: 2rem;
   }
 
   h2 {
     font-size: 1.5rem;
+    line-height: 1.75rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    line-height: 1.5rem;
+  }
+
+  .card {
+    padding: 0.75rem;
+  }
+
+  body {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+    line-height: 2.25rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    line-height: 2rem;
   }
 
   .card {

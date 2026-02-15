@@ -92,17 +92,17 @@ export default function AdminPage() {
     }
 
     return (
-        <div className="min-h-screen bg-linear-to-b from-beige to-white py-12">
-            <div className="max-w-4xl mx-auto px-4">
+        <div className="min-h-screen bg-linear-to-b from-beige to-white py-6 sm:py-12">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                 <motion.div
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-center mb-8"
+                    className="text-center mb-6 sm:mb-8"
                 >
-                    <h1 className="text-4xl font-bold text-brown mb-2">
+                    <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-brown mb-2">
                         {lang === "en" ? "Admin Panel" : "لوحة الإدارة"}
                     </h1>
-                    <p className="text-gray-600">
+                    <p className="text-sm sm:text-base text-gray-600">
                         {lang === "en" ? "Upload and manage products" : "رفع وإدارة المنتجات"}
                     </p>
                 </motion.div>
@@ -120,16 +120,16 @@ export default function AdminPage() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     onSubmit={handleSubmit}
-                    className="bg-white rounded-2xl shadow-2xl p-8 space-y-6"
+                    className="bg-white rounded-xl sm:rounded-2xl shadow-2xl p-4 sm:p-6 md:p-8 space-y-4 sm:space-y-6"
                 >
                     {/* Image Upload with Preview */}
                     <div>
-                        <label className="block mb-3 font-bold text-brown text-lg">
+                        <label className="block mb-2 sm:mb-3 font-bold text-brown text-base sm:text-lg">
                             {lang === "en" ? "Product Image" : "صورة المنتج"} *
                         </label>
 
                         {imagePreview && (
-                            <div className="mb-4 relative w-full h-64 rounded-lg overflow-hidden">
+                            <div className="mb-4 relative w-full h-48 sm:h-56 md:h-64 rounded-lg overflow-hidden">
                                 <Image
                                     src={imagePreview}
                                     alt="Preview"
@@ -145,7 +145,7 @@ export default function AdminPage() {
                             accept="image/*"
                             required
                             onChange={handleImageChange}
-                            className="w-full p-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-brown transition file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-brown file:text-white file:cursor-pointer hover:file:opacity-90"
+                            className="w-full p-2 sm:p-3 text-sm sm:text-base border-2 border-gray-300 rounded-lg focus:outline-none focus:border-brown transition file:mr-2 file:py-1 file:px-3 sm:file:mr-4 sm:file:py-2 sm:file:px-4 file:rounded-lg file:border-0 file:bg-brown file:text-white file:cursor-pointer hover:file:opacity-90 file:text-sm"
                         />
                     </div>
 
@@ -159,7 +159,7 @@ export default function AdminPage() {
                                 type="text"
                                 name="name_en"
                                 required
-                                className="w-full p-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-brown transition"
+                                className="w-full p-2 sm:p-3 text-sm sm:text-base border-2 border-gray-300 rounded-lg focus:outline-none focus:border-brown transition"
                                 placeholder="Product name in English"
                             />
                         </div>
@@ -172,7 +172,7 @@ export default function AdminPage() {
                                 type="text"
                                 name="name_ar"
                                 dir="rtl"
-                                className="w-full p-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-brown transition"
+                                className="w-full p-2 sm:p-3 text-sm sm:text-base border-2 border-gray-300 rounded-lg focus:outline-none focus:border-brown transition"
                                 placeholder="اسم المنتج بالعربي"
                             />
                         </div>
@@ -187,7 +187,7 @@ export default function AdminPage() {
                             <textarea
                                 name="description_en"
                                 rows={4}
-                                className="w-full p-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-brown transition"
+                                className="w-full p-2 sm:p-3 text-sm sm:text-base border-2 border-gray-300 rounded-lg focus:outline-none focus:border-brown transition"
                                 placeholder="Product description in English"
                             />
                         </div>
@@ -200,7 +200,7 @@ export default function AdminPage() {
                                 name="description_ar"
                                 dir="rtl"
                                 rows={4}
-                                className="w-full p-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-brown transition"
+                                className="w-full p-2 sm:p-3 text-sm sm:text-base border-2 border-gray-300 rounded-lg focus:outline-none focus:border-brown transition"
                                 placeholder="وصف المنتج بالعربي"
                             />
                         </div>
@@ -217,7 +217,7 @@ export default function AdminPage() {
                                 name="price"
                                 step="1"
                                 required
-                                className="w-full p-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-brown transition"
+                                className="w-full p-2 sm:p-3 text-sm sm:text-base border-2 border-gray-300 rounded-lg focus:outline-none focus:border-brown transition"
                                 placeholder="25000"
                             />
                         </div>
@@ -229,7 +229,7 @@ export default function AdminPage() {
                             <select
                                 name="section"
                                 required
-                                className="w-full p-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-brown transition"
+                                className="w-full p-2 sm:p-3 text-sm sm:text-base border-2 border-gray-300 rounded-lg focus:outline-none focus:border-brown transition"
                             >
                                 <option value="">
                                     {lang === "en" ? "Select Section" : "اختر القسم"}
@@ -247,7 +247,7 @@ export default function AdminPage() {
                     <button
                         type="submit"
                         disabled={uploading}
-                        className="w-full bg-brown text-white py-4 rounded-lg font-bold text-lg hover:opacity-90 transition-all hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full bg-brown text-white py-3 sm:py-4 rounded-lg font-bold text-base sm:text-lg hover:opacity-90 transition-all hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         {uploading
                             ? (lang === "en" ? "Uploading..." : "جاري الرفع...")
@@ -259,7 +259,7 @@ export default function AdminPage() {
                         <motion.div
                             initial={{ opacity: 0, y: -10 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className={`p-4 rounded-lg text-center font-semibold ${message.includes("✅")
+                            className={`p-3 sm:p-4 rounded-lg text-center font-semibold text-sm sm:text-base ${message.includes("✅")
                                     ? "bg-green-100 text-green-800"
                                     : "bg-red-100 text-red-800"
                                 }`}

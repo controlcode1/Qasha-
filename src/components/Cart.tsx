@@ -20,19 +20,19 @@ export default function Cart() {
 
     if (cart.length === 0) {
         return (
-            <div className="min-h-[400px] flex flex-col items-center justify-center gap-4 p-8">
-                <div className="text-6xl">🛒</div>
-                <h2 className="text-2xl font-bold text-brown">
+            <div className="min-h-[350px] sm:min-h-[400px] flex flex-col items-center justify-center gap-4 p-4 sm:p-8">
+                <div className="text-5xl sm:text-6xl">🛒</div>
+                <h2 className="text-xl sm:text-2xl font-bold text-brown text-center">
                     {lang === "en" ? "Your cart is empty" : "العلاگه فارغة"}
                 </h2>
-                <p className="text-gray-600">
+                <p className="text-gray-600 text-sm sm:text-base text-center">
                     {lang === "en"
                         ? "Start adding some amazing products!"
                         : "ابدأ بإضافة بعض المنتجات الرائعة!"}
                 </p>
                 <Link
                     href="/products"
-                    className="mt-4 px-6 py-3 bg-brown text-white rounded-lg hover:opacity-90 transition"
+                    className="mt-4 px-5 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base bg-brown text-white rounded-lg hover:opacity-90 transition"
                 >
                     {lang === "en" ? "Browse Products" : "تصفح المنتجات"}
                 </Link>
@@ -41,8 +41,8 @@ export default function Cart() {
     }
 
     return (
-        <div className="max-w-4xl mx-auto p-4 md:p-8">
-            <h1 className="text-3xl font-bold mb-8 text-brown">
+        <div className="max-w-4xl mx-auto p-4 sm:p-6 md:p-8">
+            <h1 className="text-2xl sm:text-3xl font-bold mb-6 sm:mb-8 text-brown text-center sm:text-right">
                 {lang === "en" ? "Shopping Cart" : "العلاگه"}
             </h1>
 
@@ -57,7 +57,7 @@ export default function Cart() {
                             className="bg-white rounded-lg shadow-md p-4 flex flex-col md:flex-row gap-4 items-center"
                         >
                             {/* Product Image */}
-                            <div className="w-24 h-24 relative flex-shrink-0">
+                            <div className="w-20 h-20 sm:w-24 sm:h-24 relative shrink-0 mx-auto md:mx-0">
                                 <Image
                                     src={item.image_url}
                                     alt={lang === "en" ? item.name_en : item.name_ar || item.name_en}
@@ -67,7 +67,7 @@ export default function Cart() {
                             </div>
 
                             {/* Product Info */}
-                            <div className="flex-grow text-center md:text-right">
+                            <div className="grow text-center md:text-right">
                                 <h3 className="text-lg font-bold text-brown">
                                     {lang === "en" ? item.name_en : item.name_ar || item.name_en}
                                 </h3>
@@ -98,7 +98,7 @@ export default function Cart() {
                             </div>
 
                             {/* Subtotal */}
-                            <div className="text-center md:text-left w-32">
+                            <div className="text-center md:text-left w-full md:w-32 mt-2 md:mt-0">
                                 <p className="text-sm text-gray-600">
                                     {lang === "en" ? "Subtotal" : "المجموع الفرعي"}
                                 </p>
@@ -110,7 +110,7 @@ export default function Cart() {
                             {/* Remove Button */}
                             <button
                                 onClick={() => removeFromCart(item.id)}
-                                className="text-red-500 hover:text-red-700 transition p-2"
+                                className="text-red-500 hover:text-red-700 transition p-2 mx-auto md:mx-0"
                                 aria-label="Remove item"
                             >
                                 <svg
@@ -134,26 +134,26 @@ export default function Cart() {
             </div>
 
             {/* Cart Summary */}
-            <div className="mt-8 bg-beige rounded-lg p-6 shadow-md">
+            <div className="mt-6 sm:mt-8 bg-beige rounded-lg p-4 sm:p-6 shadow-md">
                 <div className="flex justify-between items-center mb-4">
-                    <span className="text-xl font-semibold text-brown">
+                    <span className="text-lg sm:text-xl font-semibold text-brown">
                         {lang === "en" ? "Total" : "المجموع الكلي"}
                     </span>
-                    <span className="text-2xl font-bold text-gold">
+                    <span className="text-xl sm:text-2xl font-bold text-gold">
                         {formatPrice(getCartTotal())}
                     </span>
                 </div>
 
                 <Link
                     href="/checkout"
-                    className="block w-full bg-brown text-white text-center py-4 rounded-lg font-bold text-lg hover:opacity-90 transition"
+                    className="block w-full bg-brown text-white text-center py-3 sm:py-4 rounded-lg font-bold text-base sm:text-lg hover:opacity-90 transition"
                 >
                     {lang === "en" ? "Proceed to Checkout" : "إتمام الطلب"}
                 </Link>
 
                 <Link
                     href="/products"
-                    className="block w-full mt-3 bg-white text-brown text-center py-3 rounded-lg font-semibold border-2 border-brown hover:bg-gray-50 transition"
+                    className="block w-full mt-3 bg-white text-brown text-center py-2.5 sm:py-3 rounded-lg text-sm sm:text-base font-semibold border-2 border-brown hover:bg-gray-50 transition"
                 >
                     {lang === "en" ? "Continue Shopping" : "متابعة التسوق"}
                 </Link>
